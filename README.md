@@ -55,7 +55,7 @@ tools/encrypt-vault.mjs  encrypts the private chapters
 assets/                  app icon and splash images
 capacitor.config.json    wraps web/ into an Android app
 .github/workflows/
-  pages.yml              push to main → website on GitHub Pages
+  (website)              GitHub Pages serves the repo: / redirects to web/
   android.yml            push to main → APK on the "latest" release
 ```
 
