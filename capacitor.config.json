@@ -1,0 +1,8 @@
+{
+  "appId": "com.mohdarif.learnmedicalai",
+  "appName": "Arif's Notebook",
+  "webDir": "web",
+  "android": {
+    "backgroundColor": "#0b1f4b"
+  }
+}

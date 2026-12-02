@@ -1,0 +1,22 @@
+{
+  "name": "learn-medical-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Learn medical-imaging AI: an animated, bilingual (English + Bangla) notebook, as a website and an Android app.",
+  "scripts": {
+    "serve": "npx --yes http-server web -p 8080 -c-1",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:build": "npx cap sync android && cd android && ./gradlew assembleDebug",
+    "vault": "node tools/encrypt-vault.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  },
+  "author": "Md. Ariful Islam"
+}

@@ -1,0 +1,8 @@
+node_modules/
+android/
+ios/
+*.apk
+.DS_Store
+vault.src.js
+PASSWORD.txt
+private/

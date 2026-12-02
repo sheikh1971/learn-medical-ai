@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f4b">
+<meta name="description" content="Arif's Advanced Notebook: medical-imaging research, animated, in English and Bangla.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arif Notebook">
+<title>Arif's Advanced Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;600&family=Hind+Siliguri:wght@400;600&family=Red+Hat+Mono&display=swap">
+<style>
+/* VOICE: a lab notebook that teaches, calm and exact, one idea per screen
+   IDEA: a printed lab poster you can operate: every concept has a working mechanism beside it
+   PICTURE: each chapter's live animation; the hero shows a vertebral column
+   COLOUR and TYPE: oxford blue band, white panels, magenta for "now" and results; Red Hat + Hind Siliguri for Bangla
+   LAYOUT: text left, mechanism right on wide screens; stacked on phones; sticky chapter row above 900px */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#070f26);--panel:light-dark(#ffffff,#0e1a3a);--ink:light-dark(#0b1f4b,#e6ebf7);--mute:light-dark(#53618a,#9aabd2);--line:light-dark(#d8deec,#24355f);--band:light-dark(#0b1f4b,#050b1e);--acc:#e0115f;--accs:light-dark(#fde3ee,#4a1030);--acc2:light-dark(#1f5fd6,#6ea8ff);--blues:light-dark(#e3ecff,#14284f);--ok:#11946f;--soft:light-dark(#eef2fa,#0b1633)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.chip2{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Red Hat Text','Hind Siliguri',system-ui,sans-serif;overflow-x:clip}
+.bn,.L .bn{font-family:'Hind Siliguri','Red Hat Text',sans-serif}
+.sec:not(.L) .bn,.sec.L .en,#fab:not(.L) .bn,#fab.L .en,#sheet:not(.L) .bn,#sheet.L .en,header:not(.L) .bn,header.L .en,#modal:not(.L) .bn,#modal.L .en,#gate:not(.L) .bn,#gate.L .en{display:none!important}
+h1,h2,h3,h4{font-family:'Red Hat Display','Hind Siliguri',sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+header{background:var(--band);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.hero{display:grid;gap:24px;max-width:1240px;margin:auto;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.sub{font-size:18px;color:#c9d4f2;max-width:60ch;margin:14px 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#cd{background:#e0115f;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600}
+#gl{display:inline-flex;border:1px solid #3a4d82;border-radius:999px;overflow:hidden}
+#gl button{background:transparent;color:#fff;border:0;padding:0 18px;min-height:44px;font:600 15px 'Red Hat Text','Hind Siliguri',sans-serif;cursor:pointer}
+#gl button.sel{background:#fff;color:#0b1f4b}
+.spine{width:100%;max-height:300px}
+#toc{display:flex;gap:6px;overflow-x:auto;max-width:1240px;margin:28px auto 0;padding:0 0 14px}
+#toc a{flex:none;color:#c9d4f2;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;background:#13285c}
+#toc a:hover,#toc a:focus-visible{background:#fff;color:#0b1f4b}
+main{max-width:1240px;margin:auto;padding:24px max(4vw,12px) 60px;display:grid;gap:22px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.sh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+h2{font-size:clamp(24px,3vw,32px)}
+.lt{flex:none;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;font:600 14px 'Red Hat Text','Hind Siliguri',sans-serif;cursor:pointer}
+.grid{display:grid;gap:24px}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.one{display:grid;gap:20px}
+.txt p,.txt li{max-width:70ch}.txt ul{padding-left:1.2em}
+.math{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0}
+.math .f{font:500 17px 'Red Hat Mono',ui-monospace,monospace;overflow-wrap:anywhere}
+.mb,.chip{border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:999px;min-height:40px;padding:0 14px;font:600 14px 'Red Hat Text','Hind Siliguri',sans-serif;cursor:pointer}
+.mb:hover,.chip:hover{background:var(--accs)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.cl{font-size:13px;color:var(--mute);width:100%}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.anim{background:var(--soft);border-radius:14px;padding:14px}
+.fig{position:relative;min-height:300px}.fig.tall{min-height:380px}.fig.sm{min-height:220px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg{font-family:'Red Hat Text',sans-serif;font-size:13px}
+svg text{fill:var(--ink)}
+.box{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
+.cur{fill:var(--accs);stroke:var(--acc);stroke-width:2}
+.hl{fill:none;stroke:var(--acc);stroke-width:3}
+.lnk{stroke:var(--mute);stroke-width:1.4;fill:none}.lnk.on{stroke:var(--acc);stroke-width:2.4}
+.mk{fill:var(--mute)}.mka{fill:var(--acc)}
+svg .ac{fill:var(--acc)}svg .ok,svg .okt{fill:var(--ok)}svg .mu{fill:var(--mute)}
+.nd{fill:var(--panel);stroke:var(--mute);stroke-width:1.5}.nd.enc{stroke:var(--ink)}
+.nd.done{fill:var(--blues);stroke:var(--acc2)}.nd.cur{fill:var(--accs);stroke:var(--acc);stroke-width:3}.nd.off{opacity:.22}
+.outon,.done2{fill:var(--blues);stroke:var(--acc2);stroke-width:1.5}
+.ax{stroke:var(--mute)}.cv1{fill:none;stroke:var(--acc2);stroke-width:2.5}.cv2{fill:none;stroke:var(--acc);stroke-width:2.5}
+svg .c1t{fill:var(--acc2)}svg .c2t{fill:var(--acc)}
+.barhi{fill:var(--acc2)}.barlo{fill:var(--mute);opacity:.5}
+.gt{fill:rgba(17,148,111,.22);stroke:var(--ok);stroke-width:2}.pr{fill:rgba(224,17,95,.2);stroke:var(--acc);stroke-width:2}
+.sw{stroke:var(--line)}.pkt{fill:var(--acc)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ctl button,.seg button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font:600 14px 'Red Hat Text','Hind Siliguri',sans-serif;cursor:pointer}
+.ctl .pri,.seg button.sel{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.run [data-act=play]{background:var(--acc);border-color:var(--acc);color:#fff}
+.cap{min-height:3.2em;margin:10px 2px 0;max-width:70ch}
+.note{font-size:13px;color:var(--mute);margin:6px 2px 0}
+.opt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.tg{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}.tg input{width:20px;height:20px}
+.ro{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;margin-top:8px}
+.ro>div{display:grid}.big{font:700 clamp(28px,4vw,40px) 'Red Hat Display',sans-serif;color:var(--acc)}
+.rng{display:grid;gap:4px;font-size:14px;flex:1 1 180px}.rng input{width:100%;min-height:32px;accent-color:var(--acc)}
+.lk{min-height:260px;overflow:hidden}
+.zone{position:absolute;top:8%;bottom:4%;border:2px dashed var(--line);border-radius:12px;opacity:0;transition:opacity .4s}
+.split .zone{opacity:1}.ztr{left:2%;width:62%}.zva{left:70%;width:28%}
+.zone span{position:absolute;bottom:6px;left:10px;font-size:13px;color:var(--mute);font-weight:600}
+.chip2{position:absolute;width:7%;min-width:30px;height:18px;border-radius:5px;color:#fff;font:600 11px 'Red Hat Text',sans-serif;display:grid;place-items:center;transition:left .9s ease,top .9s ease}
+.wide{padding:16px}
+.fl{margin-bottom:12px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.mc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px}
+.mh{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.yr{color:var(--mute);font-size:13px}
+.sx{margin-top:8px;font-size:13px;color:var(--acc2)}
+.pq p{margin:12px 0 6px;font-weight:600}
+.rec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:16px}
+.rec h4{font-size:18px;margin-bottom:6px}.rec li{margin:6px 0}
+.trc{display:grid;gap:12px}
+@media(min-width:900px){.trc{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+pre{overflow-x:auto;margin:0;font:14px/1.6 'Red Hat Mono',ui-monospace,monospace}
+.tl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.ln{display:inline-block;padding:0 6px;border-radius:5px}.ln.on{background:var(--accs);outline:2px solid var(--acc)}
+.cm{color:var(--mute)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:18px 0 10px;padding-bottom:4px}
+.tabs button{flex:none;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;font:600 13px 'Red Hat Text',sans-serif;cursor:pointer}
+.tabs button.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+.cbox{position:relative;background:#0b1f4b;border-radius:12px;padding:16px}
+.cbox pre{color:#e6ebf7}
+.cp{position:absolute;top:10px;right:10px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #3a4d82;background:#13285c;color:#fff;font:600 13px 'Red Hat Text','Hind Siliguri',sans-serif;cursor:pointer}
+.cp.okd{background:var(--ok);border-color:var(--ok)}
+.qa details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:8px}
+.qa summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;padding:10px 0}
+.qa details>div{padding:0 0 14px;max-width:72ch}
+#modal{position:fixed;inset:0;background:rgba(5,11,30,.6);display:grid;place-items:center;padding:16px;z-index:10}
+#modal[hidden]{display:none}
+.mbox{background:var(--panel);color:var(--ink);border-radius:18px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mtop{display:flex;justify-content:flex-end;gap:8px;margin-bottom:6px}
+.mtop button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:600 14px 'Red Hat Text','Hind Siliguri',sans-serif;cursor:pointer}
+.mbody h3{font-size:24px;margin-bottom:10px;color:var(--acc)}
+.mbody p{font-size:17px}
+.zoo{display:grid;gap:16px}
+@media(min-width:980px){.zoo{grid-template-columns:minmax(0,260px) minmax(0,1fr)}}
+.zlist{display:grid;gap:12px;align-content:start}
+@media(min-width:980px){.zlist{max-height:880px;overflow:auto;padding-right:4px}}
+.zg{display:flex;flex-wrap:wrap;gap:6px}.zgt{width:100%;font-size:12.5px;color:var(--mute);font-weight:600}
+.zg button,.zg a{min-height:40px;padding:6px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font:600 13px 'Red Hat Text','Hind Siliguri',sans-serif;cursor:pointer;text-align:start;text-decoration:none;display:inline-flex;align-items:center}
+.zg button.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+.zdesc h3{font-size:22px;margin-bottom:6px}.zdesc{max-width:76ch}
+.zplay .fig{min-height:320px;margin-top:10px}.zcode{margin-top:14px}
+.cardh{font-size:20px;margin:28px 0 10px}
+.za{margin-top:10px;min-height:38px;padding:0 12px;border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:999px;font:600 13px 'Red Hat Text','Hind Siliguri',sans-serif;cursor:pointer}
+.bmf{min-height:340px}
+.bmd{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:12px}
+.bmd h3{font-size:22px;margin-bottom:8px;color:var(--acc)}.bmd h4{font-size:15px;margin:0 0 4px}
+.bmg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:10px}.bmg p{margin:0;font-size:15px}
+.tl2{font-family:'Red Hat Mono',ui-monospace,monospace;font-size:13.5px!important}
+.you{background:var(--soft);border-radius:10px;padding:10px 12px;margin:14px 0 0}
+.srch{display:grid;gap:6px;font-weight:600;max-width:480px}.srch input{min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.gl{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:14px}
+.gi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}.gi b{display:block;margin-bottom:2px}
+.path li{margin:8px 0;max-width:80ch}
+.pt{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px}.pt th,.pt td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}.pt th{font-family:'Red Hat Display',sans-serif;font-size:14px}
+.txt h4{font-size:18px;margin:18px 0 6px}
+@media(max-width:600px){.pt{font-size:13px}.pt th,.pt td{padding:6px 4px}}
+.cwg{display:grid;gap:14px}
+@media(min-width:980px){.cwg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.cwcode{position:relative;max-height:360px;overflow:auto;color:#e6ebf7}
+.cl2{display:inline-block;min-width:100%;padding:0 6px;border-radius:4px}.cl2.on{background:rgba(224,17,95,.35);outline:1px solid #e0115f}
+.cwf{min-height:310px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.trroot{margin-bottom:8px}
+#fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:9;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:#e0115f;color:#fff;font:700 15px 'Red Hat Text','Hind Siliguri',sans-serif;box-shadow:0 8px 24px rgba(11,31,75,.35);cursor:pointer}
+#sheet{position:fixed;inset:0;z-index:11;background:rgba(5,11,30,.55);display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+.shbox{background:var(--panel);color:var(--ink);width:100%;max-width:640px;max-height:80vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.shbox h3{font-size:20px;margin:0 0 10px}
+.shbox a{display:flex;align-items:center;min-height:48px;padding:0 12px;border-radius:10px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-weight:600}
+.shbox a:hover,.shbox a:focus-visible{background:var(--soft)}
+header{padding-top:calc(clamp(28px,4vw,56px) + env(safe-area-inset-top))!important;padding-left:max(5vw,16px,env(safe-area-inset-left))!important;padding-right:max(5vw,16px,env(safe-area-inset-right))!important}
+main{padding-bottom:96px!important}
+@media(max-width:600px){.fig:not(.lk){min-height:0!important;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}.fig:not(.lk)>svg{position:static;display:block;width:620px;max-width:none;height:auto}.fig:not(.lk)::after{content:'⟷';display:block;text-align:center;color:var(--mute);font-size:13px}}
+#gbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3a4d82;background:#13285c;color:#fff;font:600 15px 'Red Hat Text','Hind Siliguri',sans-serif;cursor:pointer}
+#gbtn.open{background:#fff;color:#0b1f4b}
+#gate{position:fixed;inset:0;background:rgba(5,11,30,.6);display:grid;place-items:center;padding:16px;z-index:12}#gate[hidden]{display:none}
+.gbox{display:grid;gap:12px;max-width:420px}.gbox h3{font-size:24px}.mu2{margin:0;color:var(--mute)}
+#gpw{min-height:48px;font-size:17px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.keep{display:flex;gap:8px;align-items:center;min-height:40px}.keep input{width:20px;height:20px}
+.gsub{min-height:48px;border:0;border-radius:10px;background:#e0115f;color:#fff;font:700 16px 'Red Hat Text','Hind Siliguri',sans-serif;cursor:pointer}
+.ac2{color:#e0115f;min-height:1.4em;margin:0}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 40px}
+@media(max-width:600px){.sh{flex-direction:column}.fig{min-height:240px}.fig.tall{min-height:320px}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+<div>
+<h1><span class="en">Arif's Advanced Notebook</span><span class="bn">আরিফের অ্যাডভান্সড নোটবুক</span></h1>
+<p class="sub"><span class="en">A visual, bilingual notebook on medical-imaging AI, from the first pixel to a model running in a hospital. Every chapter has an animation, a Bangla switch, and story-based basics.</span><span class="bn">মেডিকেল-ইমেজিং AI নিয়ে একটা দৃশ্যমান, দ্বিভাষিক নোটবুক — প্রথম পিক্সেল থেকে হাসপাতালে চলা মডেল পর্যন্ত। প্রতিটা অধ্যায়ে অ্যানিমেশন, বাংলা সুইচ, আর গল্প দিয়ে বেসিক।</span></p>
+<div class="meta"><div id="gl" role="group" aria-label="Language"><button data-l="en">English</button><button data-l="bn">বাংলা</button></div><button id="gbtn" type="button" aria-label="Private section"></button><span id="cd" hidden></span></div>
+</div>
+<svg class="spine" viewBox="0 0 320 300" role="img" aria-label="Vertebral column illustration">
+<defs><linearGradient id="vg" x1="0" x2="1"><stop offset="0" stop-color="#2a4a9a"/><stop offset=".55" stop-color="#c9d6ff"/><stop offset="1" stop-color="#3a5bb0"/></linearGradient></defs>
+<defs><g id="v"><rect x="-46" y="-13" width="92" height="26" rx="11" fill="url(#vg)"/><path d="M46 -4 L78 -9 L78 3 L46 6 Z" fill="#7f97d8"/></g></defs>
+<use href="#v" x="150" y="28"/><use href="#v" x="152" y="62"/><use href="#v" x="155" y="96"/><use href="#v" x="158" y="130"/><use href="#v" x="160" y="164"/><use href="#v" x="160" y="198"/>
+<rect x="114" y="219" width="92" height="26" rx="11" fill="#e0115f"/><path d="M206 228 L238 223 L238 235 L206 238 Z" fill="#ff7aa8"/>
+<path d="M112 262 L208 262 L190 298 L130 298 Z" fill="#9fb3e8"/>
+<text x="260" y="236" fill="#ffd1e1" font-size="14" font-family="Red Hat Display" font-weight="700">L5</text>
+<text x="246" y="286" fill="#c9d4f2" font-size="12" font-family="Red Hat Text">sacrum</text>
+</svg>
+</div>
+<nav id="toc" class="scroll" aria-label="Chapters"></nav>
+</header>
+<main id="main"><p>Loading the notebook…</p></main>
+<footer>Md. Ariful Islam · facts as of December 2026 · example numbers in animations are marked</footer>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-label="Private section">
+<form id="gform" class="mbox gbox" autocomplete="off"><div class="mtop"><button type="button" class="gx" aria-label="Close">✕</button></div>
+<h3><span class="en">Private section</span><span class="bn">ব্যক্তিগত অংশ</span></h3>
+<p class="mu2"><span class="en">Enter the password to open the personal chapters.</span><span class="bn">ব্যক্তিগত অধ্যায় খুলতে পাসওয়ার্ড দিন।</span></p>
+<input id="gpw" type="password" autocomplete="current-password" required aria-label="Password">
+<label class="keep"><input type="checkbox" id="gkeep"> <span class="en">Remember on this device</span><span class="bn">এই ডিভাইসে মনে রাখুন</span></label>
+<button type="submit" class="gsub"><span class="en">Unlock</span><span class="bn">খুলুন</span></button><p id="gerr" class="ac2" aria-live="polite"></p></form></div>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-label="Basics">
+<div class="mbox"><div class="mtop"><button class="ml">English / বাংলা</button><button class="x" aria-label="Close">✕</button></div><div class="mbody"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="zoo.js"></script>
+<script src="codeanim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
