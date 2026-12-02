@@ -1,5 +1,5 @@
 // Offline cache: app files cached on install; fonts cached the first time they load.
-const V = 'learn-medical-ai-v4';
+const V = 'learn-medical-ai-v5';
 const CORE = ['./', './index.html', './data.js', './data2.js', './zoo.js', './codeanim.js', './app.js',
   './vault.enc.json', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE))); self.skipWaiting(); });
