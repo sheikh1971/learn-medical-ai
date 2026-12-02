@@ -2,8 +2,13 @@
 
 An animated, bilingual (English + বাংলা) notebook on medical-imaging AI, from a single convolution to a model running in a hospital. 18 public chapters, 21 animated model families, 8 animated code walkthroughs, story-based "Basics" pop-ups for every formula, and a searchable glossary.
 
-**Website:** https://sheikh1971.github.io/learn-medical-ai/
-**Android app:** download `ArifsNotebook.apk` from the [latest release](../../releases/latest)
+<p>
+  <a href="https://sheikh1971.github.io/learn-medical-ai/"><img alt="Open the website" src="https://img.shields.io/badge/Website-open-0b1f4b?style=for-the-badge"></a>
+  <a href="https://github.com/sheikh1971/learn-medical-ai/releases/download/latest/ArifsNotebook.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Android%20APK-download-e0115f?style=for-the-badge"></a>
+</p>
+
+- **Website:** https://sheikh1971.github.io/learn-medical-ai/
+- **Android APK:** https://github.com/sheikh1971/learn-medical-ai/releases/download/latest/ArifsNotebook.apk
 
 ## Chapters
 
